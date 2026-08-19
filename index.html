@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel de Despesas</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar com totais -->
+      <aside class="sidebar">
+        <div class="totals-section">
+          <h2>Resumo Financeiro</h2>
+          
+          <div class="total-geral">
+            <h3>Total Geral</h3>
+            <p id="totalGeral" class="valor-grande">R$ 0,00</p>
+          </div>
+
+          <div class="totais-categoria">
+            <h3>Por Categoria</h3>
+            <ul id="categoriasListaSidebar">
+              <li>
+                <span class="categoria-nome">Alimentação</span>
+                <span class="categoria-valor" data-categoria="alimentação">R$ 0,00</span>
+              </li>
+              <li>
+                <span class="categoria-nome">Transporte</span>
+                <span class="categoria-valor" data-categoria="transporte">R$ 0,00</span>
+              </li>
+              <li>
+                <span class="categoria-nome">Saúde</span>
+                <span class="categoria-valor" data-categoria="saúde">R$ 0,00</span>
+              </li>
+              <li>
+                <span class="categoria-nome">Lazer</span>
+                <span class="categoria-valor" data-categoria="lazer">R$ 0,00</span>
+              </li>
+              <li>
+                <span class="categoria-nome">Outros</span>
+                <span class="categoria-valor" data-categoria="outros">R$ 0,00</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Conteúdo principal -->
+      <main class="main-content">
+        <header class="header">
+          <h1>Painel de Despesas</h1>
+        </header>
+
+        <!-- Card de cadastro -->
+        <section class="card-cadastro">
+          <div class="mes-display">
+            <span>Nova despesa</span>
+            <span id="mesAtual">Mês: Janeiro</span>
+          </div>
+
+          <form id="formDespesa">
+            <div class="form-group">
+              <label for="titulo">Título *</label>
+              <input
+                type="text"
+                id="titulo"
+                name="titulo"
+                placeholder="Ex: Almoço no restaurante"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="valor">Valor (R$) *</label>
+              <input
+                type="number"
+                id="valor"
+                name="valor"
+                placeholder="0,00"
+                step="0.01"
+                min="0"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoria *</label>
+              <select id="categoria" name="categoria" required>
+                <option value="">Selecione uma categoria</option>
+                <option value="alimentação">Alimentação</option>
+                <option value="transporte">Transporte</option>
+                <option value="saúde">Saúde</option>
+                <option value="lazer">Lazer</option>
+                <option value="outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mes">Mês *</label>
+              <input
+                type="month"
+                id="mes"
+                name="mes"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Adicionar Despesa</button>
+          </form>
+        </section>
+
+        <!-- Lista de despesas -->
+        <section class="lista-despesas">
+          <h2>Despesas Cadastradas</h2>
+          <div id="despesasContainer" class="despesas-container">
+            <p class="mensagem-vazia">Nenhuma despesa cadastrada.</p>
+          </div>
+        </section>
+
+        <!-- Botão limpar tudo -->
+        <section class="footer-actions">
+          <button id="btnLimparTudo" class="btn btn-danger">Limpar Tudo</button>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
