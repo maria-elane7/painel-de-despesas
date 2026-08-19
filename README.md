@@ -49,7 +49,7 @@ Para habilitar o Pages no repositório:
 
 O projeto publicado fica disponível em:
 
-`https://maria-elane7.github.io/Painel-de-despesas/`
+https://maria-elane7.github.io/painel-de-despesas/
 
 ## Estrutura principal
 
